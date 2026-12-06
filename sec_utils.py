@@ -67,7 +67,8 @@ def roundup(x):
     """CVSS v3.1 Roundup: the smallest number with 1 decimal that is >= x.
     4.02 -> 4.1, 4.0 -> 4.0, 7.51 -> 7.6. Uses whole-number maths, so a floating-point
     result such as 4.000000001 gives 4.0."""
-    return round(x, 1)
+    n = round(x * 100000)
+    return ((n + 9999) // 10000) / 10
 
 
 def cvss_severity(score):

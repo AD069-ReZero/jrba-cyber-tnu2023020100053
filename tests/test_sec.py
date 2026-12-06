@@ -16,3 +16,7 @@ def test_defang():
 
 def test_shannon_entropy():
     assert sec_utils.shannon_entropy('abcd')==2.0
+
+
+def test_roundup():
+    assert sec_utils.roundup(4.02)==4.1
