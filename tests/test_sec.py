@@ -8,3 +8,7 @@ def test_parse_syslog_ts():
 
 def test_is_private_ip():
     assert not sec_utils.is_private_ip('100.64.0.1')
+
+
+def test_defang():
+    assert sec_utils.defang('http://a.b.example/x')=='hxxp://a[.]b[.]example/x'
