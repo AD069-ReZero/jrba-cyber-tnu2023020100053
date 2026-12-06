@@ -20,3 +20,7 @@ def test_shannon_entropy():
 
 def test_roundup():
     assert sec_utils.roundup(4.02)==4.1
+
+
+def test_cvss_severity():
+    assert sec_utils.cvss_severity(9.0)=='Critical'
