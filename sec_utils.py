@@ -1,3 +1,4 @@
+# AI-assisted (ChatGPT); student verification pending.
 """Small security helpers for Sembaruthi Pharmacy's analysis scripts. Every docstring is correct."""
 import hashlib
 import math

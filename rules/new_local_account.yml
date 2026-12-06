@@ -1,0 +1,18 @@
+# AI-assisted (ChatGPT); Sigma-style descriptive rule, not SIEM-validated.
+title: New local account
+id: 00abf5e3-0f9e-4709-84ce-5e58c9d2a6af
+status: experimental
+description: A local account is created
+logsource:
+    product: linux
+    service: useradd
+detection:
+    selection:
+        event: new_user
+    condition: selection
+falsepositives:
+    - Approved account provisioning
+level: high
+tags:
+    - attack.persistence
+    - attack.t1136.001

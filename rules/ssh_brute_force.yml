@@ -1,0 +1,20 @@
+# AI-assisted (ChatGPT); Sigma-style descriptive rule, not SIEM-validated.
+title: SSH brute force
+id: 3fe76cca-ab07-4c5a-99ee-47c654d21905
+status: experimental
+description: Repeated failed logins
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        process: sshd
+        event: failed
+    timeframe: 5m
+    condition: selection | count() by ip >= 10
+falsepositives:
+    - Staff mistyping passwords
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1110.001

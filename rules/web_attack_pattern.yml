@@ -1,0 +1,28 @@
+# AI-assisted (ChatGPT); Sigma-style descriptive rule, not SIEM-validated.
+title: Web attack pattern
+id: 9a6c3bec-d42f-45d0-93db-cc0ba58a0ea4
+status: experimental
+description: Matches known suspicious strings in decoded lower-case request paths
+logsource:
+    product: nginx
+    service: access
+detection:
+    selection:
+        path|contains:
+            - '../'
+            - '/etc/passwd'
+            - "' or '1'='1"
+            - 'union select'
+            - '<script'
+            - '/.env'
+            - '/.git/'
+            - '/wp-admin'
+            - '/wp-login'
+            - '/backup/'
+    condition: selection
+falsepositives:
+    - Authorized application testing
+level: high
+tags:
+    - attack.initial_access
+    - attack.t1190

@@ -1,0 +1,20 @@
+# AI-assisted (ChatGPT); Sigma-style descriptive rule, not SIEM-validated.
+title: Login after brute force
+id: e8b3bfdd-3a15-452d-bc6b-bff104681aab
+status: experimental
+description: External password login after five failures from same IP
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        event: accepted
+        method: password
+    preceding_failures: 5
+    condition: selection and preceding_failures from same external ip
+falsepositives:
+    - Authorized user eventually enters correct password
+level: critical
+tags:
+    - attack.initial_access
+    - attack.t1078
