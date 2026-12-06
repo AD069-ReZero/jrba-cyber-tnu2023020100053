@@ -12,3 +12,7 @@ def test_is_private_ip():
 
 def test_defang():
     assert sec_utils.defang('http://a.b.example/x')=='hxxp://a[.]b[.]example/x'
+
+
+def test_shannon_entropy():
+    assert sec_utils.shannon_entropy('abcd')==2.0
