@@ -1,6 +1,17 @@
-# Sembaruthi Pharmacy – Cybersecurity Analyst Assessment (`jrba-cyber-tnu2023020100053`)
+# Sembaruthi Pharmacy – Cybersecurity Analyst Assessment
 
-**Author:** Aritra Adak (`TNU2023020100053`, The Neotia University — `TNU102026`)
+![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB?style=flat-square&logo=python&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-26%20Passed-2EA44F?style=flat-square&logo=pytest&logoColor=white)
+![MITRE ATT&CK](https://img.shields.io/badge/MITRE%20ATT%26CK-6%20Sigma%20Rules-B31B1B?style=flat-square)
+![CVSS v3.1](https://img.shields.io/badge/CVSS%20v3.1-12%20Findings-D97706?style=flat-square)
+
+| Candidate Field | Details |
+|---|---|
+| **Candidate Name** | Aritra Adak |
+| **Register Number** | `TNU2023020100053` |
+| **College Name** | The Neotia University |
+| **College Code** | `TNU102026` |
+| **Repository** | `jrba-cyber-tnu2023020100053` |
 
 Defensive SOC analysis, threat detection, phishing triage, CVSS v3.1 vulnerability review, and automated pytest regression testing for the synthetic **Sembaruthi Pharmacy (`pharm-web01`)** security incident. All analysis runs offline on synthetic starter logs, `.eml` files, and server configs (`data/` and `config/` remain unchanged; no live targets or external email links are contacted).
 
@@ -8,18 +19,49 @@ Defensive SOC analysis, threat detection, phishing triage, CVSS v3.1 vulnerabili
 
 | Deliverable | Link |
 |---|---|
-| Public GitHub Repository | https://github.com/AD069-ReZero/jrba-cyber-tnu2023020100053 |
-| GitHub Actions CI | https://github.com/AD069-ReZero/jrba-cyber-tnu2023020100053/actions |
-| Incident Report | [INCIDENT_REPORT.md](INCIDENT_REPORT.md) |
-| Bug Fix Notes | [BUGS.md](BUGS.md) |
-| Google Drive Folder (`JRBA_CYBER_TNU102026_TNU2023020100053_AritraAdak`) | https://drive.google.com/drive/folders/1uNnRu7bSAvCjXDDwS3GDQVIGGu3K23GC |
-| Main Report (`CYBER_TNU2023020100053_Report`) | https://docs.google.com/document/d/1b9Tz3b3oBPzf9BEfCQ9ccTo-xoAndIKHr8qQTY7b20o/edit |
-| AI Usage Log (`CYBER_TNU2023020100053_AI_Log`) | https://docs.google.com/spreadsheets/d/1JaDx3_ow1c6u4eHeJlNX_aq3hQ4f93LtxdySvF0qM0s/edit |
-| Demo Video (`CYBER_TNU2023020100053_Demo.mp4`) | https://drive.google.com/file/d/17qkXMmE6FAnH4dKyNK96gCvtwwbCcE6-/view?usp=drivesdk |
+| **Public GitHub Repository** | https://github.com/AD069-ReZero/jrba-cyber-tnu2023020100053 |
+| **GitHub Actions CI** | https://github.com/AD069-ReZero/jrba-cyber-tnu2023020100053/actions |
+| **Incident Report** | [INCIDENT_REPORT.md](INCIDENT_REPORT.md) |
+| **Bug Fix Notes** | [BUGS.md](BUGS.md) |
+| **Google Drive Folder** (`JRBA_CYBER_TNU102026_TNU2023020100053_AritraAdak`) | https://drive.google.com/drive/folders/1uNnRu7bSAvCjXDDwS3GDQVIGGu3K23GC |
+| **Main Report** (`CYBER_TNU2023020100053_Report`) | https://docs.google.com/document/d/1b9Tz3b3oBPzf9BEfCQ9ccTo-xoAndIKHr8qQTY7b20o/edit |
+| **AI Usage Log** (`CYBER_TNU2023020100053_AI_Log`) | https://docs.google.com/spreadsheets/d/1JaDx3_ow1c6u4eHeJlNX_aq3hQ4f93LtxdySvF0qM0s/edit |
+| **Demo Video** (`CYBER_TNU2023020100053_Demo.mp4`) | https://drive.google.com/file/d/17qkXMmE6FAnH4dKyNK96gCvtwwbCcE6-/view?usp=drivesdk |
+
+## Architecture & Workflow
+
+```mermaid
+flowchart LR
+    subgraph Evidence["Synthetic Evidence"]
+        A1["auth.log (491 lines)"]
+        A2["access.log (6,294 lines)"]
+        A3["mail1-4.eml"]
+        A4["sshd_config & nginx.conf"]
+    end
+
+    subgraph Modules["Python SOC Pipeline"]
+        M1["triage.py<br/>Log Parsing & Timeline"]
+        M2["detections.py<br/>6 ATT&CK Rules"]
+        M3["phishing.py<br/>Email Scoring & IOCs"]
+        M4["vulnreview.py<br/>CVSS v3.1 Audit"]
+    end
+
+    subgraph Outputs["Generated CSVs"]
+        O1["out/timeline.csv (11)"]
+        O2["out/alerts.csv (19)"]
+        O3["out/iocs.csv (9)"]
+        O4["out/risk_register.csv (12)"]
+    end
+
+    A1 & A2 --> M1 --> O1
+    M1 --> M2 --> O2
+    A3 --> M3 --> O3
+    A4 --> M4 --> O4
+```
 
 ## Setup (Windows / Python 3.12–3.13)
 
-Run all commands from the repository root with Python standard library + `pytest` only:
+Run all commands from the repository root using Python standard library + `pytest` only:
 
 ```powershell
 python -m venv .venv
