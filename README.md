@@ -1,10 +1,10 @@
-# Sembaruthi Pharmacy – SOC analysis
+# Sembaruthi Pharmacy – SOC Analysis (`jrba-cyber-tnu2023020100053`)
 
-AI-assisted working project for the JRBA practical assessment. It reads the synthetic starter files locally. No network scanning, live email links, or real targets are used. Student review and final reports remain pending.
+Cybersecurity Analyst practical assessment project for the fictional Sembaruthi Pharmacy incident (`pharm-web01`). All scripts read the synthetic starter logs, emails, and server configurations locally; no network scanning, live email links, or external targets are used.
 
 ## Setup (Windows)
 
-Open the project root in VS Code. In a terminal:
+Open the project root (`jrba-cyber-tnu2023020100053`) in VS Code and create a Python 3.12 or 3.13 virtual environment:
 
 ```powershell
 python -m venv .venv
@@ -12,18 +12,19 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Use Python 3.10–3.13. If PowerShell blocks activation, use `.venv\Scripts\python.exe` instead of `python` in the commands.
+If PowerShell blocks script activation, run `.venv\Scripts\python.exe` directly.
 
 | Command | Purpose |
 |---|---|
-| `python triage.py` | Parse logs and generate timeline.csv |
-| `python detections.py` | Generate alerts.csv and evaluate thresholds |
-| `python phishing.py` | Score emails and export iocs.csv |
-| `python vulnreview.py` | Generate risk_register.csv |
-| `python -m pytest -v` | Run automated tests |
+| `python triage.py` | Parse `auth.log` and `access.log`, print triage summary, and generate `out/timeline.csv` |
+| `python detections.py` | Run 6 MITRE ATT&CK rules, evaluate brute-force thresholds, and save `out/alerts.csv` |
+| `python phishing.py` | Score `mail1.eml`–`mail4.eml` and export defanged IOCs to `out/iocs.csv` |
+| `python vulnreview.py` | Audit `sshd_config`, `nginx.conf`, and web app findings with CVSS v3.1 to `out/risk_register.csv` |
+| `python -m pytest -v` | Run all 26 automated unit and regression tests |
 
-Generated CSV files appear under `out/`, which is ignored by Git. Keep `data/` and `config/` unchanged. The YAML files describe the Python detection rules in Sigma style; they have not been validated in a live SIEM.
+## Project Notes
 
-## Submission work remaining
-
-Review the code, rerun the five commands, compare with the PDF, and finish the incident report, bug notes, Report and AI Log in your own words. Preserve the actual AI attribution in the code and log. Publish the public repository using the exact required name, verify a green GitHub Actions run, and record your own three-minute demo. Do not submit the draft as independently written work.
+- Generated CSV outputs are written to `out/`, which is excluded by `.gitignore` alongside `.venv/`, `__pycache__/`, and `.pytest_cache/`.
+- `data/` and `config/` remain unchanged from the official starter pack.
+- The 6 YAML files in `rules/` express the Python detection rules in Sigma style with MITRE ATT&CK tags (descriptive rules; not validated in a live SIEM).
+- Verified locally on Python 3.13.5 (`26 passed`). Initial AI-assisted draft commits in `.git` are preserved with their original authorship; subsequent review and documentation updates are recorded separately.

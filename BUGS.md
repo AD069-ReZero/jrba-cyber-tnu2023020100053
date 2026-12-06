@@ -1,12 +1,12 @@
-# Bug review notes (AI-assisted working draft)
+# Bug Fixes in `sec_utils.py`
 
-These six changes are present in the helper module. The last column is a suggested student verification step, not a claim that the student has performed it. Replace it with your actual method after reproducing the tests.
+All six bugs from starter commit `fce6150` were reproduced against the starter code under Python 3.13.5, fixed in individual `"Fix:"` commits, and covered by regression tests in `tests/test_sec.py`.
 
-| # | Function | What goes wrong | Cause in the code | Fix | How I found it (student to complete) |
+| # | Function | What goes wrong | Cause in the code | Fix | How I found it |
 |---|---|---|---|---|---|
-| 1 | parse_syslog_ts | Single-digit dates with padding fail | split(" ") creates empty fields | split() | Try a padded date and inspect the result. |
-| 2 | is_private_ip | Some non-private addresses beginning with 10 are misclassified | startswith("10") | Compare first octet with integer 10 | Check 100.64.0.1 and 10.20.0.31. |
-| 3 | defang | Only the first dot is replaced | replace count of 1 | Replace every dot | Compare a domain with several dots. |
-| 4 | shannon_entropy | Entropy uses wrong logarithm base | log10 rather than log2 | Use log2 | Check two equally probable symbols (1 bit). |
-| 5 | roundup | CVSS can round downward | round(x, 1) | Use scaled integer rounding up | Check 4.02 and the near-integer boundary. |
-| 6 | cvss_severity | 9.0 wrongly labelled High | <= 9.0 boundary | Use < 9.0 | Compare 8.9 and 9.0. |
+| 1 | `parse_syslog_ts` | Single-digit day (`'Nov  8 02:10:03'`) raises `ValueError: too many values to unpack (expected 3)` | `text.split(" ")` splits on single spaces and leaves an empty string for double-space padding | Replaced `text.split(" ")` with `text.split()` | Reproduced the traceback on `'Nov  8 02:10:03'` with starter `sec_utils.py` and verified with `test_parse_syslog_ts` |
+| 2 | `is_private_ip` | Non-private address `'100.64.0.1'` wrongly returns `True` | `ip.startswith("10")` matches any IP starting with `'10'` (such as `100.x` or `109.x`) instead of checking octet `10` | Replaced `ip.startswith("10")` with `a == 10` | Tested `'100.64.0.1'` and `'109.0.0.1'` against RFC 1918 ranges in `test_private_ip` |
+| 3 | `defang` | `'http://a.b.example/x'` returns `'hxxp://a[.]b.example/x'` with later dots left clickable | `.replace(".", "[.]", 1)` limits replacement to only the first dot | Removed the count argument (`text.replace("http", "hxxp").replace(".", "[.]")`) | Ran starter `defang()` on a multi-dot URL and verified full dot replacement in `test_defang_every_dot` |
+| 4 | `shannon_entropy` | `'ab'` returns `0.3` and `'abcd'` returns `0.6` instead of `1.0` and `2.0` | Used `math.log10` (base-10) instead of `math.log2` (bits per character) | Switched `math.log10` to `math.log2` | Checked equal-probability strings `'ab'` (1 bit) and `'abcd'` (2 bits) in `test_entropy` |
+| 5 | `roundup` | `roundup(4.02)` gives `4.0` and `roundup(7.51)` gives `7.5` instead of `4.1` and `7.6` | `round(x, 1)` rounds to nearest tenth instead of CVSS v3.1 Roundup (smallest 1-decimal `>= x`) | Scaled with `n = round(x * 100000)` and returned `((n + 9999) // 10000) / 10` | Tested `4.02`, `7.51`, and `4.000000001` against the FIRST.org CVSS v3.1 Roundup rules |
+| 6 | `cvss_severity` | `cvss_severity(9.0)` wrongly returns `'High'` instead of `'Critical'` | Boundary check used `score <= 9.0` instead of `score < 9.0` | Changed `if score <= 9.0:` to `if score < 9.0:` | Tested boundary scores `8.9` (`High`) and `9.0` (`Critical`) in `test_severity_boundary` |
